@@ -77,6 +77,35 @@ def open_register_window():
 
     Button(reg_win, text="Register", width=15, bg="blue", fg="white", command= register).pack(pady=20)
 
+def login():
+        uname = entry_login_uname.get()
+        password = entry_login_pass.get()
+
+
+        if uname == "" or password == "":
+                messagebox.showerror("Error", "All fields are required.")
+                return
+        
+        try:
+            with open("user.txt", "r") as file:
+                for line in file:
+                    saved_uname = line.strip().split(", ")[0]
+                    saved_pass = line.strip().split(", ")[2]
+
+
+                    if uname == saved_uname and password == saved_pass:
+                        messagebox.showinfo("Success", "Login Successful")
+                        #open_home_window(uname)
+                        return
+
+
+            messagebox.showerror("Error", "Invalid User or Password")
+
+
+        except:
+            messagebox.showerror("Error", "No registered users found.")
+
+
 
 
 # LOG IN PAGE
